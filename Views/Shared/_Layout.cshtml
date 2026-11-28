@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Негізгі навигация">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">SP</span>
+                <span>Student Portal</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu" id="mainMenu">
+                <a asp-controller="Home" asp-action="Index">Басты бет</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Students" asp-action="Index">Пайдаланушылар</a>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline">Шығу</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline">Кіру</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Тіркелу</a>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; @DateTime.Now.Year Student Portal</p>
+            <p>Қауіпсіз және заманауи білім беру платформасы</p>
+        </div>
+    </footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

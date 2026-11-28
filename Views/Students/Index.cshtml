@@ -1,0 +1,66 @@
+@model IReadOnlyCollection<StudentViewModel>
+@{
+    ViewData["Title"] = "Пайдаланушылар";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<section class="users-page container">
+    <div class="page-heading reveal">
+        <div>
+            <span class="eyebrow">БАСҚАРУ ПАНЕЛІ</span>
+            <h1>Пайдаланушылар</h1>
+        </div>
+        <span class="count-badge">@Model.Count пайдаланушы</span>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">@TempData["Error"]</div>
+    }
+
+    <div class="table-card reveal">
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Аты</th>
+                        <th>Тегі</th>
+                        <th>Email</th>
+                        <th>Рөл</th>
+                        @if (isAdmin)
+                        {
+                            <th>Әрекет</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="id-cell" title="@user.Id">@user.Id[..Math.Min(8, user.Id.Length)]</td>
+                            <td>@user.FirstName</td>
+                            <td>@user.LastName</td>
+                            <td>@user.Email</td>
+                            <td><span class="role-badge">@user.Role</span></td>
+                            @if (isAdmin)
+                            {
+                                <td>
+                                    <form asp-action="Delete" method="post" onsubmit="return confirm('Пайдаланушыны жою керек пе?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-danger">Жою</button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

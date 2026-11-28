@@ -1,0 +1,37 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Кіру";
+}
+
+<section class="auth-page">
+    <div class="auth-card auth-card-small reveal">
+        <div class="auth-heading">
+            <span class="eyebrow">ҚАЙТА ҚОШ КЕЛДІҢІЗ</span>
+            <h1>Жүйеге кіру</h1>
+        </div>
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" novalidate>
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" type="email" placeholder="name@example.com" autocomplete="email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" placeholder="••••••••" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+            <label class="checkbox-row">
+                <input asp-for="RememberMe" />
+                <span>Мені есте сақтау</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">Кіру</button>
+        </form>
+        <p class="auth-switch">Аккаунт жоқ па? <a asp-action="Register">Тіркелу</a></p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Басты бет";
+}
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy reveal">
+            <span class="eyebrow">БІЛІМ БЕРУ ПОРТАЛЫ</span>
+            <h1>Оқу жолын бір жерден <span>басқар</span></h1>
+            <p>Student Portal — студенттерге қажетті деректерге жылдам және қауіпсіз қол жеткізуді қамтамасыз ететін заманауи платформа.</p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Students" asp-action="Index" class="btn btn-primary btn-lg">Пайдаланушылар тізіміне өту</a>
+            }
+            else
+            {
+                <div class="hero-actions">
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg">Тегін тіркелу</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline btn-lg">Жүйеге кіру</a>
+                </div>
+            }
+        </div>
+        <div class="hero-card reveal">
+            <div class="portal-orbit">
+                <div class="portal-icon">SP</div>
+            </div>
+            <div class="status-row"><span class="status-dot"></span>Жүйе жұмыста</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">МҮМКІНДІКТЕР</span>
+            <h2>Барлығы қарапайым және ыңғайлы</h2>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card reveal">
+                <div class="feature-icon">01</div>
+                <h3>Қауіпсіз тіркелу</h3>
+                <p>ASP.NET Core Identity арқылы парольдер хэштеліп сақталады.</p>
+            </article>
+            <article class="feature-card reveal">
+                <div class="feature-icon">02</div>
+                <h3>Рөлдік басқару</h3>
+                <p>Admin және Student рөлдері үшін нақты рұқсаттар бөлінген.</p>
+            </article>
+            <article class="feature-card reveal">
+                <div class="feature-icon">03</div>
+                <h3>Пайдаланушылар тізімі</h3>
+                <p>Қажетті ақпаратты біркелкі және түсінікті кестеде көру мүмкіндігі.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="security-section">
+    <div class="container security-grid">
+        <div class="security-copy reveal">
+            <span class="eyebrow">ҚАУІПСІЗДІК</span>
+            <h2>Деректер сізге ғана берік қорғалған</h2>
+            <p>Cookie authentication, anti-forgery токендер, серверлік валидация және рөлдік авторизация жүйедегі әрекеттерді қорғайды.</p>
+        </div>
+        <div class="security-list reveal">
+            <div><span>✓</span> Identity хэштеу</div>
+            <div><span>✓</span> SQLite дерекқоры</div>
+            <div><span>✓</span> Серверлік рұқсат тексеру</div>
+        </div>
+    </div>
+</section>
